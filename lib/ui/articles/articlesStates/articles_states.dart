@@ -1,4 +1,5 @@
-import 'package:news/model/articles_response/article.dart';
+
+import '../../../data/model/articles_response/article.dart';
 
 sealed class ArticlesStates {}
 

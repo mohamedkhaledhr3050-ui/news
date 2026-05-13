@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news/model/category_model.dart';
+import 'package:news/core/DI/di.dart';
 import 'package:news/ui/articles/sourcesState/sources_state.dart';
 import 'package:news/ui/articles/viewModel/sources_view_model.dart';
 
 import 'package:news/ui/articles/widgets/articles_list.dart';
 
-import '../../../model/sources_response/source.dart';
+import '../../../data/model/category_model.dart';
+import '../../../data/model/sources_response/source.dart';
 
 class ArticlesScreen extends StatefulWidget {
   final CategoryModel? category;
@@ -53,7 +54,7 @@ class _ArticlesScreenState extends State<ArticlesScreen> {
 
     return BlocProvider(
       create: (context) =>
-          SourcesViewModel()..getSources(widget.category?.id ?? ""),
+          getIt.get<SourcesViewModel>()..getSources(widget.category?.id ?? ""),
       child: BlocBuilder<SourcesViewModel, SourcesState>(
         builder: (context, state) {
           switch (state) {

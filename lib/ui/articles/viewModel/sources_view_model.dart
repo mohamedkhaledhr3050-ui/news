@@ -1,16 +1,22 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news/core/remote/api/api_manager.dart';
+import 'package:injectable/injectable.dart';
+import 'package:news/repository/sources_repo.dart';
 import 'package:news/ui/articles/sourcesState/sources_state.dart';
 
+@injectable
+
 class SourcesViewModel extends Cubit<SourcesState>{
-  SourcesViewModel():super(LoadingState());
+
+  SourcesRepo sourcesRepo;
+
+  SourcesViewModel(this.sourcesRepo):super(LoadingState());
 
   Future<void> getSources(String categoryId)async{
     try{
       //loading state
       emit(LoadingState());
 
-      var response = await ApiManager.getSources(categoryId);
+      var response = await sourcesRepo.fetchSources(categoryId);
       if(response.status != "error"){
         //success state
         emit(SuccessState(response.sources??[]));

@@ -1,10 +1,18 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news/core/remote/api/api_manager.dart';
-import 'package:news/model/articles_response/articles_response.dart';
-
+import 'package:injectable/injectable.dart';
+import 'package:news/repository/articles_repo.dart';
+import 'package:news/repository/articles_search_repo.dart';
+import '../../../data/model/articles_response/articles_response.dart';
 import '../articlesStates/articles_states.dart';
+
+@injectable
+
 class ArticlesViewModel extends Cubit<ArticlesStates>{
-  ArticlesViewModel():super(LoadingState());
+
+  ArticlesRepo articlesRepo;
+  ArticlesSearchRepo articlesSearchRepo;
+
+  ArticlesViewModel(this.articlesRepo, this.articlesSearchRepo):super(LoadingState());
 
   Future<void>getArticles(String sourceId, String? searchQuery)async{
     try{
@@ -12,10 +20,10 @@ class ArticlesViewModel extends Cubit<ArticlesStates>{
 
       ArticlesResponse? response;
       if(searchQuery != null && searchQuery.isNotEmpty){
-        response = await ApiManager.articlesSearch(searchQuery);
+        response = await articlesSearchRepo.articleSearch(searchQuery);
       }
       else{
-        response = await ApiManager.getArticles(sourceId);
+        response = await articlesRepo.fetchArticles(sourceId);
       }
 
       if(response?.status != "error"){

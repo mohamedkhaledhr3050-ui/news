@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:news/core/remote/api/api_manager.dart';
 import 'package:news/core/resources/assets_manager.dart';
 import 'package:news/core/resources/strings_manager.dart';
-import 'package:news/model/category_model.dart';
+import 'package:news/repository/articles_search_repo.dart';
 import 'package:news/ui/articles/screen/articles_screen.dart';
 import 'package:news/ui/categories/screen/categories_screen.dart';
 import 'package:news/ui/home/widgets/home_drawer.dart';
 import 'package:news/ui/home/widgets/search_widget.dart';
 
+import '../../../data/model/category_model.dart';
+
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  ArticlesSearchRepo articlesSearchRepo;
+  HomeScreen(this.articlesSearchRepo,{super.key});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -32,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
             searchQuery = "";
           });
         }, onChanged: (value) {
-          ApiManager.articlesSearch(searchQuery);
+          widget.articlesSearchRepo.articleSearch(searchQuery);
           setState(() {
             searchQuery = value;
           });

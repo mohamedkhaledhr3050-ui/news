@@ -2,8 +2,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news/core/resources/strings_manager.dart';
-import 'package:news/model/articles_response/article.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../../../data/model/articles_response/article.dart';
 
 class BottomSheetWidget extends StatelessWidget {
   final Article article;

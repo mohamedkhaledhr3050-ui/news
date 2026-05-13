@@ -1,4 +1,5 @@
-import 'package:news/model/sources_response/source.dart';
+
+import '../../../data/model/sources_response/source.dart';
 
 sealed class SourcesState {}
 

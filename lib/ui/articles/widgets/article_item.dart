@@ -1,9 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news/model/articles_response/article.dart';
 import 'package:news/ui/articles/widgets/bottom_sheet_widget.dart';
 import 'package:timeago/timeago.dart' as timeago;
+
+import '../../../data/model/articles_response/article.dart';
 
 class ArticleItem extends StatefulWidget {
   final Article article;

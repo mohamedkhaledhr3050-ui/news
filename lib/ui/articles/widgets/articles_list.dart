@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news/model/articles_response/article.dart';
+import 'package:news/core/DI/di.dart';
 import 'package:news/ui/articles/articlesStates/articles_states.dart';
 import 'package:news/ui/articles/viewModel/articles_view_model.dart';
 import 'package:news/ui/articles/widgets/article_item.dart';
+
+import '../../../data/model/articles_response/article.dart';
 
 class ArticlesList extends StatelessWidget {
   final String sourceId;
@@ -16,7 +18,7 @@ class ArticlesList extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-          ArticlesViewModel()..getArticles(sourceId, searchQuery),
+          getIt.get<ArticlesViewModel>()..getArticles(sourceId, searchQuery),
       child: BlocBuilder<ArticlesViewModel, ArticlesStates>(
         builder: (context, state) {
           switch (state) {
